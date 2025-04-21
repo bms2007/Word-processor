@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Word Processor</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="manifest" href="manifest.json"/>
+  <script defer src="js/editor.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div id="toolbar">
+    <select id="fontName"></select>
+    <select id="fontSize"></select>
+    <button onclick="format('bold')">B</button>
+    <button onclick="format('italic')">I</button>
+    <button onclick="format('underline')">U</button>
+    <button onclick="format('strikeThrough')">S</button>
+    <button onclick="format('justifyLeft')">Left</button>
+    <button onclick="format('justifyCenter')">Center</button>
+    <button onclick="format('justifyRight')">Right</button>
+    <button onclick="format('insertUnorderedList')">• List</button>
+    <button onclick="format('insertOrderedList')">1. List</button>
+    <input type="color" onchange="format('foreColor', this.value)" />
+    <input type="color" onchange="format('hiliteColor', this.value)" />
+  </div>
+  <div id="editor" contenteditable="true"></div>
+</body>
+</html>
