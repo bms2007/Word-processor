@@ -1,13 +1,14 @@
 {
-  "name": "Word Processor",
-  "short_name": "WordApp",
+  "name": "Business Card Generator",
+  "short_name": "CardGen",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "description": "A Word Processor Web App",
+  "background_color": "#0b1020",
+  "theme_color": "#1a2244",
+  "description": "Design and export print-ready business cards (PNG/PDF).",
   "icons": [
     {
-      "src": "icons/app-icon.png",
+      "src": "app-icon.png",
       "type": "image/png",
       "sizes": "512x512"
     }
