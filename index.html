@@ -2,29 +2,129 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Word Processor</title>
-  <link rel="stylesheet" href="css/style.css"/>
-  <link rel="manifest" href="manifest.json"/>
-  <script defer src="js/editor.js"></script>
-  <script defer src="js/app.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Card Generator</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Montserrat:wght@400;600&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="editor.js" defer></script>
 </head>
 <body>
-  <div id="toolbar">
-    <select id="fontName"></select>
-    <select id="fontSize"></select>
-    <button onclick="format('bold')">B</button>
-    <button onclick="format('italic')">I</button>
-    <button onclick="format('underline')">U</button>
-    <button onclick="format('strikeThrough')">S</button>
-    <button onclick="format('justifyLeft')">Left</button>
-    <button onclick="format('justifyCenter')">Center</button>
-    <button onclick="format('justifyRight')">Right</button>
-    <button onclick="format('insertUnorderedList')">• List</button>
-    <button onclick="format('insertOrderedList')">1. List</button>
-    <input type="color" onchange="format('foreColor', this.value)" />
-    <input type="color" onchange="format('hiliteColor', this.value)" />
-  </div>
-  <div id="editor" contenteditable="true"></div>
+  <header class="app-header">
+    <h1>Business Card Generator</h1>
+  </header>
+
+  <main class="app">
+    <section class="controls" aria-label="Card controls">
+      <div class="control-group">
+        <label for="templateSelect">Template</label>
+        <select id="templateSelect">
+          <option value="minimal">Minimal</option>
+          <option value="accent-left">Accent Left</option>
+          <option value="centered">Centered</option>
+        </select>
+      </div>
+
+      <div class="control-grid">
+        <div class="control-group">
+          <label for="nameInput">Name</label>
+          <input id="nameInput" type="text" placeholder="Jane Doe" />
+        </div>
+        <div class="control-group">
+          <label for="titleInput">Title</label>
+          <input id="titleInput" type="text" placeholder="Product Designer" />
+        </div>
+        <div class="control-group">
+          <label for="companyInput">Company</label>
+          <input id="companyInput" type="text" placeholder="Acme, Inc." />
+        </div>
+        <div class="control-group">
+          <label for="phoneInput">Phone</label>
+          <input id="phoneInput" type="tel" placeholder="(555) 123-4567" />
+        </div>
+        <div class="control-group">
+          <label for="emailInput">Email</label>
+          <input id="emailInput" type="email" placeholder="jane@example.com" />
+        </div>
+        <div class="control-group">
+          <label for="websiteInput">Website</label>
+          <input id="websiteInput" type="url" placeholder="example.com" />
+        </div>
+        <div class="control-group control-group--full">
+          <label for="addressInput">Address</label>
+          <textarea id="addressInput" rows="2" placeholder="123 Main St\nCity, ST 12345"></textarea>
+        </div>
+      </div>
+
+      <div class="control-grid">
+        <div class="control-group">
+          <label for="fontSelect">Font</label>
+          <select id="fontSelect">
+            <option value="Inter">Inter</option>
+            <option value="Montserrat">Montserrat</option>
+            <option value="Lora">Lora</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="primaryColor">Primary</label>
+          <input id="primaryColor" type="color" value="#1a202c" />
+        </div>
+        <div class="control-group">
+          <label for="accentColor">Accent</label>
+          <input id="accentColor" type="color" value="#2b6cb0" />
+        </div>
+        <div class="control-group">
+          <label for="backgroundColor">Background</label>
+          <input id="backgroundColor" type="color" value="#ffffff" />
+        </div>
+        <div class="control-group">
+          <label for="textColor">Text</label>
+          <input id="textColor" type="color" value="#1a202c" />
+        </div>
+        <div class="control-group">
+          <label for="logoInput">Logo (PNG/SVG/JPG)</label>
+          <input id="logoInput" type="file" accept="image/*" />
+        </div>
+      </div>
+
+      <div class="control-grid">
+        <div class="control-group">
+          <label for="sizeSelect">Card Size</label>
+          <select id="sizeSelect">
+            <option value="us">US 3.5×2 in</option>
+            <option value="eu">EU 85×55 mm</option>
+            <option value="square">Square 2.5×2.5 in</option>
+          </select>
+        </div>
+        <div class="control-group checkbox-group">
+          <label>
+            <input id="bleedCheckbox" type="checkbox" checked /> Include 0.125" bleed
+          </label>
+        </div>
+        <div class="control-group checkbox-group">
+          <label>
+            <input id="safeAreaCheckbox" type="checkbox" checked /> Show safe area
+          </label>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button id="downloadPngBtn">Download PNG</button>
+        <button id="downloadPdfBtn">Download PDF</button>
+        <button id="resetBtn" class="secondary">Reset</button>
+      </div>
+    </section>
+
+    <section class="preview" aria-label="Card preview">
+      <div class="preview-frame">
+        <canvas id="previewCanvas"></canvas>
+      </div>
+      <p class="hint">Preview shows trim line; bleed extends beyond the edge when enabled.</p>
+    </section>
+  </main>
 </body>
 </html>
